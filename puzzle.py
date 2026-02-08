@@ -9,24 +9,43 @@ BKnave = Symbol("B is a Knave")
 CKnight = Symbol("C is a Knight")
 CKnave = Symbol("C is a Knave")
 
+ASaidKnight = Symbol("A said 'I am a Knight'")
+ASaidKnave = Symbol("A said 'I am a Knave'")
+
 # Puzzle 0
 # A says "I am both a knight and a knave."
 knowledge0 = And(
-    # TODO
+    Or(AKnight, AKnave),  # A is either a knight or a knave
+    Not(And(AKnight, AKnave)),  # A can't be knight and knave
+    Implication(AKnight, And(AKnight, AKnave)),
+    Implication(AKnight, Not(And(AKnight, AKnave))),
+    
 )
 
 # Puzzle 1
 # A says "We are both knaves."
 # B says nothing.
 knowledge1 = And(
-    # TODO
+    Or(AKnight, AKnave),  # A is either a knight or a knave
+    Not(And(AKnight, AKnave)),  # A can't be knight and knave
+    Or(BKnight, BKnave),  # B is either a knight or a knave
+    Not(And(BKnight, BKnave)),  # B can't be knight and knave
+    Implication(AKnight, And(AKnave, BKnave)),
+    Implication(AKnave, Not(And(AKnave, BKnave))),    
 )
 
 # Puzzle 2
 # A says "We are the same kind."
 # B says "We are of different kinds."
 knowledge2 = And(
-    # TODO
+    Or(AKnight, AKnave),  # A is either a knight or a knave
+    Not(And(AKnight, AKnave)),  # A can't be knight and knave
+    Or(BKnight, BKnave),  # B is either a knight or a knave
+    Not(And(BKnight, BKnave)),  # B can't be knight and knave
+    Implication(AKnight, Or(And(AKnight, BKnight), And(AKnave, BKnave))),
+    Implication(AKnave, Not(Or(And(AKnight, BKnight), And(AKnave, BKnave)))),
+    Implication(BKnight, Or(And(AKnight, BKnave), And(AKnave, BKnight))),
+    Implication(BKnave, Not(Or(And(AKnight, BKnave), And(AKnave, BKnight)))),
 )
 
 # Puzzle 3
@@ -34,8 +53,25 @@ knowledge2 = And(
 # B says "A said 'I am a knave'."
 # B says "C is a knave."
 # C says "A is a knight."
-knowledge3 = And(
-    # TODO
+knowledge3 = And(    
+    Or(AKnight, AKnave),  # A is either a knight or a knave
+    Not(And(AKnight, AKnave)),  # A can't be knight and knave
+    Or(BKnight, BKnave),  # B is either a knight or a knave
+    Not(And(BKnight, BKnave)),  # B can't be knight and knave
+    Or(CKnight, CKnave),  # C is either a knight or a knave
+    Not(And(CKnight, CKnave)),  # C can't be knight and knave
+    Implication(CKnight, AKnight),
+    Implication(CKnave, Not(AKnight)),
+    Implication(BKnight, CKnave),
+    Implication(BKnave, Not(CKnave)),
+    Or(ASaidKnight, ASaidKnave),
+    Not(And(ASaidKnight, ASaidKnave)), 
+    Implication(AKnight, Biconditional(AKnight, ASaidKnight)),
+    Implication(AKnave, Not(Biconditional(AKnight, ASaidKnight))),
+    Implication(AKnight, Biconditional(AKnave, ASaidKnave)),
+    Implication(AKnave, Not(Biconditional(AKnave, ASaidKnave))),
+    Implication(BKnight, ASaidKnave),
+    Implication(BKnave, Not(ASaidKnave)),
 )
 
 
